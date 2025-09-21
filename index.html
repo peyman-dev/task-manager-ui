@@ -1,0 +1,458 @@
+<!-- 📗 Tips:
+    1. Open Modal: #open-dialog;
+
+    2. Tavajoh: Matn "Status" be soorate dynamic va automatic dar CSS taghir mikonad va niyazi be JSX Nadarad 
+        example:
+          ___________________________________________________________________________________
+          | 
+          |  <span class="status-label completed"></span> // "completed" shows: "تکمیل شده" 
+          |  <span class="status-label on-going"></span> // "on-going" shows: "درحال انجام".
+          |____________________________________________________________________________________
+
+    3. Please checkout the /src/script.js file
+
+
+-->
+
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager - Sabzlearn</title>
+    <link rel="stylesheet" href="./public/css/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header class="h-[360px] opacity-100 bg-black!">
+      <img
+        src="./public/images/bg.jpg"
+        alt="Background Image"
+        class="size-full! object-cover! opacity-60"
+      />
+    </header>
+
+    <main class="container pb-25">
+      <!-- Headline -->
+      <div id="headline" class="space-y-3">
+        <h1 class="title">
+          <img src="./public/images/hourglass.png" class="size-8" />
+          <span> مدیریت و برنامه ریزی </span>
+        </h1>
+        <p class="max-w-[750px] text-zinc-700 text-sm font-Vazir-Medium!">
+          سبز تسک ابزاری قدرتمند برای سازماندهی وظایف روزمره، برنامه‌ریزی
+          پروژه‌ها و افزایش بهره‌وری شماست. با رابط کاربری ساده و امکانات
+          پیشرفته، از پیگیری وظایف تا همکاری تیمی را به آسانی مدیریت کنید.
+        </p>
+      </div>
+
+      <!-- Headline Buttons -->
+      <div
+        class="mt-14 border-b w-full border-zinc-200 flex items-center py-3 justify-between"
+      >
+        <div>
+          <div class="dropdown group min-w-max">
+            <button class="opener min-w-max w">
+              <i class="fa-solid fa-filter"></i>
+              بر اساس وضعیت
+            </button>
+            <div class="menu">
+            </div>
+          </div>
+        </div>
+        <div>
+          <button id="open-dialog">
+            <span> ایجاد جدید </span>
+            <div class="btn-divider"></div>
+            <span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <section id="tasks" class="space-y-30 mt-5">
+        <div class="space-y-5">
+          <p class="text-sm">تسک های موجود:</p>
+          <div class="space-y-0.5">
+            <article class="task-card">
+              <div class="space-y-1">
+                <h3>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت</h3>
+                <p class="task-desc">
+                  لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و
+                  با استفاده از طراحان گرافیک است، چاپگرها و
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="status-label on-going">درحال انجام</span>
+                <div class="divider"></div>
+                <span class="priority code-0">معمولی</span>
+              </div>
+              <div>
+                <div class="dropdown group">
+                  <button class="opener">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+
+                  <div class="menu ">
+                    <button class="complete">
+                      <i class="fa-solid fa-check-double"></i>
+                      تکمیل شده
+                    </button>
+                    <button class="doing">
+                      <i class="fa-solid fa-spinner"></i> درحال انجام
+                    </button>
+                    <button class="waiting">
+                      <i class="fa-solid fa-info"></i> در انتظار
+                    </button>
+                    <button class="cancel">
+                      <i class="fa-solid fa-circle-stop"></i>متوقف کردن
+                    </button>
+                    <button class="trash">
+                      <i class="fa-solid fa-trash"></i>
+                      حذف کردن
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="space-y-5">
+          <p class="text-sm">تسک‌های تکمیل‌شده</p>
+          <div class="space-y-0.5">
+            <article class="task-card done completed">
+              <div class="space-y-1">
+                <h3>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت</h3>
+                <p class="task-desc">
+                  لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و
+                  با استفاده از طراحان گرافیک است، چاپگرها و
+                </p>
+              </div>
+              <!-- Status & Priority -->
+              <div class="flex items-center gap-2">
+                <span class="status-label completed"> تکمیل شده </span>
+                <span class="priority code-1"> مهم </span>
+              </div>
+
+              <div>
+                <div>
+                  <div class="dropdown group">
+                    <button class="opener">
+                      <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+
+                    <div class="menu absolute">
+                      <button class="complete">
+                        <i class="fa-solid fa-check-double"></i>
+                        تکمیل شده
+                      </button>
+                      <button class="doing">
+                        <i class="fa-solid fa-spinner"></i> درحال انجام
+                      </button>
+                      <button class="waiting">
+                        <i class="fa-solid fa-info"></i> در انتظار
+                      </button>
+                      <button class="cancel">
+                        <i class="fa-solid fa-circle-stop"></i>متوقف کردن
+                      </button>
+                      <button class="trash">
+                        <i class="fa-solid fa-trash"></i>
+                        حذف کردن
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+
+    <!-- Create Modal Screen -->
+    <!-- default className="is-hidden" -->
+    <div id="modal-screen" class="is-hidden">
+      <div class="modal-content">
+        <header class="modal-header">
+          <span
+            class="font-IOS-Font! text-sm absolute left-0 right-0 mx-auto! max-w-max! text-[#2b2929] select-none!"
+          >
+            ایجاد برنامه جدید
+          </span>
+          <div class="btns *:size-3.5 *:cursor-pointer *:rounded-full">
+            <button class="bg-[#DE4D3B]"></button>
+          </div>
+        </header>
+        <main class="my-5 space-y-3">
+          <input
+            placeholder="عنوان تسک را وارد نمائید ..."
+            class="input-element title-input"
+          />
+
+          <textarea
+            class="input-element description-input"
+            placeholder="توضیحات تسک را وارد نمائید ..."
+            name="description"
+          ></textarea>
+
+          <form class="grow mx-auto">
+            <label
+              for="countries"
+              class="block mb-2 text-xs! font-Ios-15-Regular! text-zinc-700"
+            >
+              وضعیت تسک:</label
+            >
+            <select id="status-selector">
+              <option selected>لطفا وضعیت تسک را تعیین بفرمایید</option>
+              <option value="COMPLETED">
+                <div class="size-6! rounded-full bg-green-600"></div>
+                <span> تکمیل شده </span>
+              </option>
+              <option value="ON_GOING">درحال انجام</option>
+              <option value="PENDING">در انتظار</option>
+              <option value="PAUSED">متوقف شده</option>
+              <option value="DELETED">حذف شده</option>
+            </select>
+          </form>
+
+          <form class="grow mx-auto">
+            <label
+              for="countries"
+              class="block mb-2 text-xs! font-Ios-15-Regular! text-zinc-700"
+            >
+              اولویت تسک:</label
+            >
+            <select id="status-selector">
+              <option selected>لطفا وضعیت اولویت تسک را تعیین بفرمایید</option>
+              <option value="0">معمولی</option>
+              <option value="1">مهم</option>
+              <option value="2">خیلی مهم</option>
+              <option value="3">فوری</option>
+              <option value="4">
+                <div class="size-6! rounded-full bg-green-600"></div>
+                <span> خیلی فوری</span>
+              </option>
+            </select>
+          </form>
+          <div class="info-message">
+            <p class="inline-flex! items-center gap-1">
+              <img
+                src="./public/images/check.png"
+                alt="Checked"
+                class="size-4"
+              />
+              <span> لطفا تمامی فیلد هارا تکمیل بفرمایید </span>
+            </p>
+          </div>
+        </main>
+        <footer class="mt-5 flex items-center justify-end text-sm pb-3">
+          <button id="create-button">ایجاد کنید</button>
+        </footer>
+      </div>
+    </div>
+
+    <script src="./src/script.js"></script>
+  </body>
+</html>
+<!-- <div class="task-row completed">
+          <h2>تکمیل شده</h2>
+          <div>
+            <article class="task-card">
+              <h3 class="flex-inline gap-1 task-title">یادگیری ری‌اکت جی‌اس</h3>
+              <p class="task-description">
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="dynamic-label">
+                </span>
+                <div class="dropdown group">
+                  <button class="opener">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+
+                  <div class="menu absolute">
+                    <button class="complete">
+                      <i class="fa-solid fa-check-double"></i>
+                      تکمیل شده
+                    </button>
+                    <button class="doing">
+                      <i class="fa-solid fa-spinner"></i> درحال انجام
+                    </button>
+                    <button class="waiting"><i class="fa-solid fa-info"></i> در انتظار</button>
+                    <button class="cancel">
+                      <i class="fa-solid fa-circle-stop"></i>متوقف شده
+                    </button>
+                    <button class="trash">
+                      <i class="fa-solid fa-trash"></i>
+                      حذف شده
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="task-row on-going">
+          <h2>درحال انجام</h2>
+          <div>
+            <article class="task-card">
+              <h3 class="flex-inline gap-1 task-title">یادگیری ری‌اکت جی‌اس</h3>
+              <p class="task-description">
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="dynamic-label">
+                  
+                </span>
+                <div class="dropdown group">
+                  <button class="opener">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+
+                  <div class="menu absolute">
+                    <button class="complete">
+                      <i class="fa-solid fa-check-double"></i>
+                      تکمیل شده
+                    </button>
+                    <button class="doing">
+                      <i class="fa-solid fa-spinner"></i> درحال انجام
+                    </button>
+                    <button class="waiting"><i class="fa-solid fa-info"></i> در انتظار</button>
+                    <button class="cancel">
+                      <i class="fa-solid fa-circle-stop"></i>متوقف شده
+                    </button>
+                    <button class="trash">
+                      <i class="fa-solid fa-trash"></i>
+                      حذف شده
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="task-row pending">
+          <h2>در انتظار</h2>
+          <div>
+            <article class="task-card">
+              <h3 class="flex-inline gap-1 task-title">یادگیری ری‌اکت جی‌اس</h3>
+              <p class="task-description">
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="dynamic-label">
+                  
+                </span>
+                <div class="dropdown group">
+                  <button class="opener">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+
+                  <div class="menu absolute">
+                    <button class="complete">
+                      <i class="fa-solid fa-check-double"></i>
+                      تکمیل شده
+                    </button>
+                    <button class="doing">
+                      <i class="fa-solid fa-spinner"></i> درحال انجام
+                    </button>
+                    <button class="waiting"><i class="fa-solid fa-info"></i> در انتظار</button>
+                    <button class="cancel">
+                      <i class="fa-solid fa-circle-stop"></i>متوقف شده
+                    </button>
+                    <button class="trash">
+                      <i class="fa-solid fa-trash"></i>
+                      حذف شده
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="task-row paused">
+          <h2>متوقف شده</h2>
+          <div>
+            <article class="task-card">
+              <h3 class="flex-inline gap-1 task-title">یادگیری ری‌اکت جی‌اس</h3>
+              <p class="task-description">
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="dynamic-label">
+                  
+                </span>
+                <div class="dropdown group">
+                  <button class="opener">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+
+                  <div class="menu absolute">
+                    <button class="complete">
+                      <i class="fa-solid fa-check-double"></i>
+                      تکمیل شده
+                    </button>
+                    <button class="doing">
+                      <i class="fa-solid fa-spinner"></i> درحال انجام
+                    </button>
+                    <button class="waiting"><i class="fa-solid fa-info"></i> در انتظار</button>
+                    <button class="cancel">
+                      <i class="fa-solid fa-circle-stop"></i>متوقف شده
+                    </button>
+                    <button class="trash">
+                      <i class="fa-solid fa-trash"></i>
+                      حذف شده
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="task-row deleted">
+          <h2>حذف شده</h2>
+          <div>
+            <article class="task-card">
+              <h3 class="flex-inline gap-1 task-title">یادگیری ری‌اکت جی‌اس</h3>
+              <p class="task-description">
+                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="dynamic-label">
+                  
+                </span>
+                <div class="dropdown group">
+                  <button class="opener">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                  </button>
+
+                  <div class="menu absolute">
+                    <button class="complete">
+                      <i class="fa-solid fa-check-double"></i>
+                      تکمیل شده
+                    </button>
+                    <button class="doing">
+                      <i class="fa-solid fa-spinner"></i> درحال انجام
+                    </button>
+                    <button class="waiting"><i class="fa-solid fa-info"></i> در انتظار</button>
+                    <button class="cancel">
+                      <i class="fa-solid fa-circle-stop"></i>متوقف شده
+                    </button>
+                    <button class="trash">
+                      <i class="fa-solid fa-trash"></i>
+                      حذف شده
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div> -->

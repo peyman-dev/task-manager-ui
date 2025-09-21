@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazir";
+  src: url(./../fonts/Vazir.woff);
+}
+
+@font-face {
+  font-family: "IOS-Font";
+  src: url(./../fonts/Ios-15-Black.ttf);
+}
+
+@font-face {
+  font-family: "Vazir-Light";
+  src: url(./../fonts/Vazir-Light.woff);
+}
+
+@font-face {
+  font-family: "Vazir-Medium";
+  src: url(./../fonts/Vazir-Medium.woff);
+}
+
+@font-face {
+  font-family: "Vazir-Bold";
+  src: url(./../fonts/Vazir-Bold.woff);
+}
+
+@font-face {
+  font-family: "Ios-15-Semibold";
+  src: url(./../fonts/Ios-15-Semibold.ttf);
+}
+
+@font-face {
+  font-family: "Ios-15-Regular";
+  src: url(./../fonts/Ios-15-Regular.ttf);
+}
+
+@font-face {
+  font-family: "Ios-15-Bold";
+  src: url(./../fonts/Ios-15-Bold.ttf);
+}
+
+@theme {
+  --font-Vazir: Vazir;
+  --font-Vazir-Light: Vazir-Light;
+  --font-Vazir-Medium: Vazir-Medium;
+  --font-IOS-Font: IOS-Font;
+  --font-Vazir-Bold: Vazir-Bold;
+  --font-Ios-15-Semibold: Ios-15-Semibold;
+  --font-Ios-15-Regular: Ios-15-Regular;
+  --font-Ios-15-Bold: Ios-15-Bold;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+}
+@utility container {
+  @apply mx-auto;
+}
+
+body {
+  @apply font-Ios-15-Semibold bg-[#F9F9F9] space-y-20;
+}
+
+.title {
+  @apply text-3xl font-IOS-Font! inline-flex! items-center gap-2 text-[#1A1919]!;
+}
+
+#open-dialog {
+  @apply bg-[#3398D0] text-white text-xs px-2 rounded-md cursor-pointer hover:bg-[#3398D0]/90 duration-100 flex gap-1 h-10 justify-center items-center;
+}
+
+.btn-divider {
+  @apply w-px h-full bg-[#2285bb];
+}
+
+.input-element {
+  @apply placeholder:text-sm! placeholder:pb-2! text-sm w-full h-10 flex items-center px-4 border rounded-sm border-zinc-200 font-Ios-15-Regular!;
+}
+
+.description-input {
+  @apply min-h-[160px] pt-2;
+}
+
+.is-hidden {
+  @apply invisible hidden;
+}
+
+#create-button {
+  @apply text-sm cursor-pointer duration-150 hover:bg-[#0073ff]/80 transition-all px-3 py-1.5 rounded-md bg-[#0073ff] text-white!;
+}
+
+#modal-screen {
+  @apply fixed size-full bg-black/20 top-0 right-0 flex items-center justify-center transition-all duration-150;
+
+  .modal-content {
+    @apply w-[500px] p-3 bg-white rounded-sm shadow-2xl/30;
+
+    .modal-header {
+      @apply relative flex items-center py-1 justify-end;
+    }
+
+    #status-selector {
+      @apply bg-gray-50/10 border border-gray-300 text-xs! *:flex *:items-center *:gap-2 text-gray-900 **:text-sm! rounded-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5;
+    }
+
+    .info-message {
+      @apply text-xs! text-[#ec942c] font-Ios-15-Regular! bg-[#ec942c]/10 p-2 pb-1.5! rounded-md border border-[#ff9500]/20;
+    }
+  }
+}
+
+.task-row {
+  @apply p-2 mt-5 rounded-md space-y-3 select-none border border-zinc-200;
+
+  h2 {
+    @apply text-sm!;
+  }
+
+  &.completed {
+    @apply bg-[#009A4E]/3;
+
+    h2 {
+      @apply text-[#009A4E];
+    }
+
+    * > .dynamic-label {
+      @apply bg-[#009A4E]/3 text-[#009A4E];
+      &::before {
+        content: "تکمیل شده";
+      }
+    }
+  }
+}
+
+.dynamic-label {
+  @apply text-xs px-3 py-1 rounded-md;
+}
+
+.task-card {
+  @apply min-h-20 p-5 bg-white grow rounded-md border shadow-lg/5 border-gray-200 flex items-center justify-between;
+
+  &.done {
+    @apply relative before:absolute before:left-4  before:text-sm before:text-zinc-500;
+
+    &.completed {
+      @apply before:content-["به_اتمام_رسیده_✅"];
+    }
+
+    &.removed {
+        @apply before:content-["حذف_شده_⛔"]
+    }
+
+    * > .dropdown {
+      @apply hidden! invisible!;
+    }
+  }
+}
+
+.dropdown {
+  @apply relative;
+  button {
+    @apply cursor-pointer;
+  }
+
+  .opener {
+    @apply text-sm size-10;
+  }
+
+  .menu {
+    @apply w-[240px] p-2  absolute invisible hidden group-hover:grid z-50 group-hover:visible text-sm! active:hidden duration-150 transition-all opacity-0 group-hover:opacity-100 bg-white shadow-2xl/40 border border-gray-200 rounded-md;
+
+    button {
+      @apply px-2 inline-flex items-center gap-2 font-Vazir-Medium! h-9 text-sm duration-150 transition-all rounded-md;
+
+      &.complete {
+        @apply text-green-600 hover:bg-green-600/5;
+      }
+
+      &.doing {
+        @apply text-[#077E8C] hover:bg-[#077E8C]/5;
+      }
+
+      &.waiting {
+        @apply text-[#8e422f] hover:bg-[#8e422f]/5;
+      }
+
+      &.cancel {
+        @apply text-[#D9512C] hover:bg-[#D9512C]/5;
+      }
+
+      &.trash {
+        @apply text-red-600 hover:bg-red-600/5;
+      }
+    }
+  }
+}
+
+.status-label {
+  @apply px-2 py-1 rounded-md text-xs font-Ios-15-Regular!;
+
+  &.completed {
+    @apply bg-green-500/10 text-green-500 ;
+  }
+
+  &.on-going {
+    @apply bg-[#077E8C]/5 text-[#077E8C];
+
+    /* &::before {
+      content: "درحال انجام";
+    } */
+  }
+
+  &.pending {
+    @apply bg-[#8e422f]/5 text-[#8e422f];
+
+    /* &::before {
+      content: "در انتظار انجام";
+    } */
+  }
+
+  &.paused {
+    @apply bg-[#D9512C]/5 text-[#D9512C];
+
+    /* &::before {
+      content: "متوقف شده";
+    } */
+  }
+
+  &.deleted {
+    @apply bg-[#1D1D1D]/5;
+
+    /* &::before {
+      content: "حذف شده";
+    } */
+  }
+}
+
+.priority {
+  @apply px-2 py-1 rounded-md text-xs font-Ios-15-Regular!;
+}
+
+.priority.code-0 {
+  @apply bg-blue-500/10 text-blue-500;
+
+  /* &::before {
+    content: "معمولی";
+  } */
+}
+
+.priority.code-1 {
+  @apply bg-yellow-500/10 text-yellow-500;
+
+  /* &::before {
+    content: "مهم";
+  } */
+}
+
+.priority.code-2 {
+  @apply bg-orange-500/10 text-orange-500;
+
+  /* &::before {
+    content: "خیلی مهم";
+  } */
+}
+
+.priority.code-3 {
+  @apply bg-red-500/10 text-red-500;
+/* 
+  &::before {
+    content: "فوری";
+  } */
+}
+
+.priority.code-4 {
+  @apply bg-purple-500/10 text-purple-500;
+/* 
+  &::before {
+    content: "خیلی فوری";
+  } */
+}
+
+.divider {
+  @apply w-px h-5 bg-black/5;
+}
+
+.task-desc {
+  @apply text-sm font-Ios-15-Regular! line-clamp-1 max-w-[700px] text-zinc-600;
+}
